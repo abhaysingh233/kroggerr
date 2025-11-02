@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kroger Carts — Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js v4 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- SheetJS for Excel parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.png" alt="logo" class="logo" onerror="this.style.display='none'"/>
+      <div>
+        <h1>Kroger Carts Dashboard</h1>
+        <p class="subtitle">Professional dark theme — upload CSV/XLSX and visualise</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="btn file-btn">
+        Upload CSV / Excel
+        <input id="file-input" type="file" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
+      </label>
+      <button id="reset-btn" class="btn ghost">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <div class="card small">
+        <h3>Filters</h3>
+        <div class="field">
+          <label>Search</label>
+          <input id="search" placeholder="search across rows" />
+        </div>
+        <div class="field">
+          <label>Date column</label>
+          <select id="date-col">
+            <option value="">(auto-detect)</option>
+          </select>
+        </div>
+       <div class="field">
+  <label>Data Points to Show</label>
+  <select id="chart-limit">
+    <option value="100">100</option>
+    <option value="500" selected>500</option>
+    <option value="1000">1000</option>
+    <option value="2000">2000</option>
+    <option value="all">All</option>
+  </select>
+</div>
+
+        <div class="field">
+          <label>Category column</label>
+          <select id="cat-col"><option value="">(select)</option></select>
+        </div>
+        <div class="field">
+          <label>Numeric column</label>
+          <select id="num-col"><option value="">(select)</option></select>
+        </div>
+        <button id="apply-filters" class="btn">Apply Filters</button>
+      </div>
+
+      <div class="card small">
+        <h3>Export</h3>
+        <button id="export-csv" class="btn ghost">Download Filtered CSV</button>
+        <button id="export-json" class="btn ghost">Download JSON</button>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <div class="kpis">
+        <div class="kpi card">
+          <div class="kpi-title">Total Rows</div>
+          <div id="kpi-total" class="kpi-value">—</div>
+        </div>
+        <div class="kpi card">
+          <div class="kpi-title">Total Sum</div>
+          <div id="kpi-sum" class="kpi-value">—</div>
+        </div>
+        <div class="kpi card">
+          <div class="kpi-title">Average</div>
+          <div id="kpi-avg" class="kpi-value">—</div>
+        </div>
+        <div class="kpi card">
+          <div class="kpi-title">Unique Categories</div>
+          <div id="kpi-uniq" class="kpi-value">—</div>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card card">
+          <div class="chart-header">
+            <h4>Time Series</h4>
+            <div class="chart-actions">
+              <button class="btn tiny" data-chart="timeChart" onclick="downloadChartImage(this)">Download Image</button>
+            </div>
+          </div>
+          <canvas id="timeChart"></canvas>
+        </div>
+
+        <div class="chart-card card">
+          <div class="chart-header">
+            <h4>Top Categories</h4>
+            <div class="chart-actions">
+              <button class="btn tiny" data-chart="barChart" onclick="downloadChartImage(this)">Download Image</button>
+            </div>
+          </div>
+          <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-card card">
+          <div class="chart-header">
+            <h4>Category Distribution</h4>
+            <div class="chart-actions">
+              <button class="btn tiny" data-chart="pieChart" onclick="downloadChartImage(this)">Download Image</button>
+            </div>
+          </div>
+          <canvas id="pieChart"></canvas>
+        </div>
+
+        <div class="table-card card">
+          <div class="chart-header">
+            <h4>Data Preview</h4>
+            <div class="chart-actions">
+              <button id="download-sample" class="btn tiny ghost">Download Sample CSV</button>
+            </div>
+          </div>
+          <div id="table-container" class="table-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Made with ❤️ — Kroger Carts Dashboard</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
